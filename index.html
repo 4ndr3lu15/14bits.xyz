@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>14bits</title>
+  <meta name="description" content="Studies in 3D graphics. The first is an endless drive through four places.">
+  <meta name="generator" content="Bureau (Monolito)">
+  <meta property="og:title" content="14bits">
+  <meta property="og:description" content="Studies in 3D graphics. The first is an endless drive through four places.">
+  <meta property="og:site_name" content="14bits">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="en">
+  <link rel="canonical" href="https://14bits.xyz/">
+  <meta property="og:url" content="https://14bits.xyz/">
+  <meta property="og:image" content="https://14bits.xyz/share.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="./favicon.ico" sizes="32x32">
+  <link rel="icon" href="./favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="./touch.png">
+  <link rel="stylesheet" href="./brand/brand.css?v=6751334a79">
+  <meta name="theme-color" content="#f3d8d9">
+  <link rel="stylesheet" href="./style.css?v=3785ce86ba">
+</head>
+<body class="pages page-index">
+  <div id="place" class="place">
+<div id="stage" class="stage" aria-label="An endless drive in 3D"></div>
+<header class="hud-top">
+  <div class="brand">
+    <div class="brand-row"><span class="mark">14bits</span><span class="study">Study 1: Drive</span></div>
+    <h1 id="place-title" class="place-title">Still Water</h1>
+    <p id="place-sub" class="place-sub">Pastel tiles, sunlit skylights &amp; endless turquoise water</p>
+  </div>
+  <div class="controls">
+    <div id="place-pills" class="pills" role="group" aria-label="Places"></div>
+    <div class="actions">
+      <button id="btn-cruise" class="chip" type="button" aria-pressed="true">Cruise: On</button>
+      <button id="btn-cam" class="chip" type="button">Chase</button>
+      <button id="btn-audio" class="chip" type="button" aria-pressed="false">Sound</button>
+      <button id="btn-hud" class="chip" type="button" title="Hide UI (H)">Clean</button>
+    </div>
+  </div>
+</header>
+<button class="chip hud-restore" type="button" onclick="document.getElementById('btn-hud').click()">Show UI</button>
+<div id="gate-toast" class="gate-toast" aria-live="polite"><strong></strong><span></span></div>
+<footer class="hud-bottom">
+  <div class="gauge">
+    <span class="gauge-item"><b id="speed-val">0</b><small>km/h</small></span>
+    <span class="gauge-item"><b id="dist-val">0.00</b><small>km</small></span>
+    <span id="gamepad-pill" class="gamepad-pill" hidden>Joystick</span>
+  </div>
+  <p id="hint" class="hint"><kbd>WASD</kbd> / <kbd>Arrows</kbd> or Joystick to drive · <kbd>Shift</kbd> glide · <kbd>C</kbd> camera · <kbd>1–4</kbd> places · <kbd>H</kbd> clean</p>
+</footer>
+<div id="touch-pad" class="touch-pad" aria-label="Touch driving controls">
+  <div class="touch-group">
+    <button class="touch-btn" type="button" data-act="left" aria-label="Steer left">‹</button>
+    <button class="touch-btn" type="button" data-act="right" aria-label="Steer right">›</button>
+  </div>
+  <div class="touch-group">
+    <button class="touch-btn" type="button" data-act="brake" aria-label="Brake">↓</button>
+    <button class="touch-btn" type="button" data-act="gas" aria-label="Accelerate">↑</button>
+  </div>
+</div>
+<div id="loader" class="loader"><div class="loader-inner"><b>14bits</b><small>Study 1: Drive</small></div></div>
+<noscript><div class="loader"><div class="loader-inner"><b>14bits</b><small>Enable JavaScript &amp; WebGL to drive.</small></div></div></noscript>
+</div>
+<script type="module" src="assets/drive/game.js?v=e895ab5eb5"></script>
+</body>
+</html>

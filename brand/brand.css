@@ -1,0 +1,37 @@
+/* The brand every site wears, from Shell (palette.rs, volute.rs, the Summer themes): its type, its colours by day
+   (Maresia) and by night (Vaga-lume), the golden line that runs out into a spiral. A site says its own colours by
+   setting these variables again in its style.css. */
+@font-face { font-family: "Bricolage Grotesque"; src: url("BricolageGrotesque.woff2") format("woff2"); font-weight: 300 800; font-display: swap; }
+@font-face { font-family: "Figtree"; src: url("Figtree.woff2") format("woff2"); font-weight: 300 900; font-display: swap; }
+@font-face { font-family: "Reddit Mono"; src: url("RedditMono.woff2") format("woff2"); font-weight: 400 700; font-display: swap; }
+@font-face { font-family: "Inter"; src: url("Inter-cyrillic.woff2") format("woff2"); font-weight: 100 900; font-display: swap; unicode-range: U+0400-04FF, U+2116; }
+
+:root {
+  --display: "Bricolage Grotesque", "Inter", system-ui, sans-serif;
+  --text: "Figtree", "Inter", system-ui, sans-serif;
+  --mono: "Reddit Mono", "Inter", ui-monospace, monospace;
+  --paper: #f2faf7; --ink: #0a323e; --dim: #4a6f7b; --hair: #b3d3d0; --accent: #006a7a; --gold: #7d5c14;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root { --paper: #0a1614; --ink: #eef6e8; --dim: #94a99c; --hair: #2c4740; --accent: #d5f06a; --gold: #e0c97f; color-scheme: dark; }
+}
+
+/* the golden line: as wide as its place, a hair at its start, a spiral at its end.
+   .down is a sheet's lower line: it runs the other way and curls down. */
+.golden { --curl: 1.25; display: flex; align-items: flex-end; height: calc(16px * var(--curl)); border: 0; margin: 0; padding: 0; color: var(--gold); pointer-events: none; }
+.golden::before { content: ""; flex: 1; height: calc(1.6px * var(--curl)); margin-bottom: calc(.2px * var(--curl)); border-radius: 1px;
+  background: linear-gradient(90deg, transparent, currentColor min(150px, 50%)); }
+.golden::after { content: ""; flex: none; width: calc(13px * var(--curl)); height: calc(16px * var(--curl)); margin-left: -.5px; background: currentColor;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 13 16'%3E%3Cpath d='M0 15L3.02 14.74L5.42 14.11L7.32 13.25L8.80 12.24L9.93 11.15L10.76 10.00L11.34 8.85L11.68 7.70L11.81 6.59L11.76 5.52L11.53 4.54L11.16 3.64L10.66 2.84L10.05 2.17L9.36 1.63L8.60 1.22L7.82 0.96L7.02 0.84L6.23 0.85L5.48 1.00L4.78 1.26L4.15 1.63L3.61 2.09L3.16 2.62L2.82 3.21L2.59 3.83L2.47 4.46L2.46 5.09L2.56 5.70L2.75 6.26L3.03 6.78L3.38 7.23L3.80 7.60L4.26 7.89L4.75 8.09L5.25 8.20L5.76 8.23L6.25 8.17L6.71 8.03L7.13 7.82L7.50 7.54L7.81 7.22L8.06 6.86L8.23 6.47L8.33 6.07L8.37 5.66L8.33 5.27L8.23 4.89L8.08 4.55L7.87 4.24L7.61 3.99L7.33 3.78L7.02 3.63L6.70 3.53L6.38 3.50L6.06 3.51L5.75 3.58L5.47 3.70L5.22 3.86L5.01 4.06L4.84 4.28L4.71 4.52L4.62 4.78L4.58 5.04' fill='none' stroke='%23000' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") 0 0 / 100% 100% no-repeat; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 13 16'%3E%3Cpath d='M0 15L3.02 14.74L5.42 14.11L7.32 13.25L8.80 12.24L9.93 11.15L10.76 10.00L11.34 8.85L11.68 7.70L11.81 6.59L11.76 5.52L11.53 4.54L11.16 3.64L10.66 2.84L10.05 2.17L9.36 1.63L8.60 1.22L7.82 0.96L7.02 0.84L6.23 0.85L5.48 1.00L4.78 1.26L4.15 1.63L3.61 2.09L3.16 2.62L2.82 3.21L2.59 3.83L2.47 4.46L2.46 5.09L2.56 5.70L2.75 6.26L3.03 6.78L3.38 7.23L3.80 7.60L4.26 7.89L4.75 8.09L5.25 8.20L5.76 8.23L6.25 8.17L6.71 8.03L7.13 7.82L7.50 7.54L7.81 7.22L8.06 6.86L8.23 6.47L8.33 6.07L8.37 5.66L8.33 5.27L8.23 4.89L8.08 4.55L7.87 4.24L7.61 3.99L7.33 3.78L7.02 3.63L6.70 3.53L6.38 3.50L6.06 3.51L5.75 3.58L5.47 3.70L5.22 3.86L5.01 4.06L4.84 4.28L4.71 4.52L4.62 4.78L4.58 5.04' fill='none' stroke='%23000' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") 0 0 / 100% 100% no-repeat; }
+.golden.down { transform: rotate(180deg); }
+
+/* one manner for a sheet's small things: words on a hair line, drawn full under the one in hand */
+.word { color: inherit; text-decoration: none; background: linear-gradient(currentColor, currentColor) 0 100% / 0 1.5px no-repeat, linear-gradient(var(--hair), var(--hair)) 0 100% / 100% 1px no-repeat; transition: background-size .35s cubic-bezier(.2, .8, .2, 1); padding-bottom: 3px; }
+.word:hover, .word:focus-visible, .word[aria-current] { background-size: 100% 1.5px, 100% 1px; }
+.word:focus-visible { outline: none; }
+.small-caps { font: 500 11.5px/1.4 var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--dim); }
+@media (prefers-reduced-motion: reduce) { .word { transition: none; } }
+
+/* Said to whoever listens to the page, not drawn: a heading the page's look leaves out */
+.unseen { position: absolute; width: 1px; height: 1px; margin: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
